@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bank verbunden</title>
+</head>
+<body>
+  <h2>Bank wird verbunden…</h2>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const credentialsId = params.get("credentialsId");
+
+    fetch("https://gzxfgtozrmashxocxewx.supabase.co/functions/v1/tink-exchange", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": "SUPABASE_ANON_KEY"
+      },
+      body: JSON.stringify({
+        code,
+        credentialsId
+      })
+    })
+    .then(() => {
+      document.body.innerHTML = "<h2>✅ Bank erfolgreich verbunden</h2><p>Du kannst diese Seite schließen.</p>";
+    })
+    .catch(() => {
+      document.body.innerHTML = "<h2>❌ Fehler beim Verbinden</h2>";
+    });
+  </script>
+</body>
+</html>
